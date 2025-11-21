@@ -1,0 +1,217 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    
+
+    int size = 8;
+    char** chessboard = new char*[size];
+    for (int i = 0; i < size; i++) {
+        chessboard[i] = new char[size];
+    }
+    
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            if ((i + j) % 2 == 0) {
+                *(*(chessboard + i) + j) = '.';
+            } else {
+                *(*(chessboard + i) + j) = '#';
+            }
+        }
+    }
+    
+    cout << "Chessboard:" << endl;
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            cout << *(*(chessboard + i) + j) << " ";
+        }
+        cout << endl;
+    }
+    
+    int* knightPos = new int[2];
+    *knightPos = 0;
+    *(knightPos + 1) = 0;
+    
+    int* dx = new int[8]{-2, -1, 1, 2, 2, 1, -1, -2};
+    int* dy = new int[8]{1, 2, 2, 1, -1, -2, -2, -1};
+    
+    cout << "\nKnight at (" << *knightPos << ", " << *(knightPos + 1) << ")" << endl;
+    cout << "Possible moves: ";
+    
+    for (int i = 0; i < 8; i++) {
+        int newX = *knightPos + *(dx + i);
+        int newY = *(knightPos + 1) + *(dy + i);
+        if (newX >= 0 && newX < size && newY >= 0 && newY < size) {
+            cout << "(" << newX << "," << newY << ") ";
+        }
+    }
+    cout << endl << endl;
+    
+    for (int i = 0; i < size; i++) {
+        delete[] chessboard[i];
+    }
+    delete[] chessboard;
+    delete[] knightPos;
+    delete[] dx;
+    delete[] dy;
+    
+    
+    int** board = new int*[4];
+    for (int i = 0; i < 4; i++) {
+        *(board + i) = new int[4];
+    }
+    
+    int* num = new int(1);
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            if (i == 3 && j == 3) {
+                *(*(board + i) + j) = 0;
+            } else {
+                *(*(board + i) + j) = *num;
+                (*num)++;
+            }
+        }
+    }
+    
+    cout << "Fifteen Puzzle:" << endl;
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            if (*(*(board + i) + j) == 0) {
+                cout << "   ";
+            } else {
+                cout << *(*(board + i) + j);
+                if (*(*(board + i) + j) < 10) cout << "  ";
+                else cout << " ";
+            }
+        }
+        cout << endl;
+    }
+    cout << endl;
+    
+    for (int i = 0; i < 4; i++) {
+        delete[] *(board + i);
+    }
+    delete[] board;
+    delete num;
+    
+   
+    char** tictac = new char*[3];
+    for (int i = 0; i < 3; i++) {
+        *(tictac + i) = new char[3];
+    }
+    
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            *(*(tictac + i) + j) = ' ';
+        }
+    }
+    
+    *(*(tictac + 0) + 0) = 'X';
+    *(*(tictac + 1) + 1) = 'O';
+    *(*(tictac + 0) + 2) = 'X';
+    
+    cout << "Tic-Tac-Toe:" << endl;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << " " << *(*(tictac + i) + j) << " ";
+            if (j < 2) cout << "|";
+        }
+        cout << endl;
+        if (i < 2) cout << "---|---|---" << endl;
+    }
+    cout << endl;
+    
+    for (int i = 0; i < 3; i++) {
+        delete[] *(tictac + i);
+    }
+    delete[] tictac;
+    
+    
+    int* arr1 = new int[5]{1, 2, 3, 4, 5};
+    int* arr2 = new int[5];
+    int* size1 = new int(5);
+    
+    cout << "Original array: ";
+    for (int i = 0; i < *size1; i++) {
+        cout << *(arr1 + i) << " ";
+    }
+    cout << endl;
+    
+    int* p1 = arr1;
+    int* p2 = arr2;
+    for (int i = 0; i < *size1; i++) {
+        *p2 = *p1;
+        p1++;
+        p2++;
+    }
+    
+    cout << "Copied array: ";
+    for (int i = 0; i < *size1; i++) {
+        cout << *(arr2 + i) << " ";
+    }
+    cout << endl << endl;
+    
+    delete[] arr1;
+    delete[] arr2;
+    delete size1;
+    
+
+    int* arr3 = new int[6]{1, 2, 3, 4, 5, 6};
+    int* size2 = new int(6);
+    
+    cout << "Original array: ";
+    for (int i = 0; i < *size2; i++) {
+        cout << *(arr3 + i) << " ";
+    }
+    cout << endl;
+    
+    int* left = arr3;
+    int* right = arr3 + *size2 - 1;
+    while (left < right) {
+        int* temp = new int(*left);
+        *left = *right;
+        *right = *temp;
+        delete temp;
+        left++;
+        right--;
+    }
+    
+    cout << "Reversed array: ";
+    for (int i = 0; i < *size2; i++) {
+        cout << *(arr3 + i) << " ";
+    }
+    cout << endl << endl;
+    
+    delete[] arr3;
+    delete size2;
+    
+    
+    int* arr4 = new int[5]{10, 20, 30, 40, 50};
+    int* arr5 = new int[5];
+    int* size3 = new int(5);
+    
+    cout << "Original array: ";
+    for (int i = 0; i < *size3; i++) {
+        cout << *(arr4 + i) << " ";
+    }
+    cout << endl;
+    
+    int* src = arr4 + *size3 - 1;
+    int* dst = arr5;
+    for (int i = 0; i < *size3; i++) {
+        *dst = *src;
+        src--;
+        dst++;
+    }
+    
+    cout << "Reversed copy: ";
+    for (int i = 0; i < *size3; i++) {
+        cout << *(arr5 + i) << " ";
+    }
+    cout << endl;
+    
+    delete[] arr4;
+    delete[] arr5;
+    delete size3;
+    
+}
